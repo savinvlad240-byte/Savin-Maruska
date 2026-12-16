@@ -37,7 +37,7 @@ class MerchantService:
             return result
 
         for rule in self._rules:
-            rule_result = rule.check(entity, context)
+            rule_result = checked(rule.check(entity, context))
             if not rule_result.allowed:
                 return rule_result
 
