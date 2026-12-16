@@ -1,6 +1,5 @@
 from app.support.types import CheckResult, checked, identifier, choice, boolean, date_only, Repository, MerchantContext
 from app.support.types import name as valid_name, country as valid_country
-from app.support.errors import DomainError
 from app.domain.merchant import Merchant
 from app.domain.acceptance import RestrictedCategoryRule, AcceptedChannelRule
 
@@ -33,11 +32,7 @@ class MerchantService:
             return availability_result
 
         for rule in self._rules:
-            result = rule.check(entity, context)
-
-            if result is None:
-                raise DomainError("INVALID_RESULT")
-
+            result = checked(rule.check(entity, context))
             if not result.allowed:
                 return result
 
