@@ -1,13 +1,17 @@
-from app.support.types import CheckResult, Repository
+from app.support.types import CheckResult, choice, identifier
 from app.support.types import name as valid_name, country as valid_country
 from app.support.errors import DomainError
 
 
 class Merchant:
     def __init__(self, merchant_id, name, category, country):
-        self._merchant_id = merchant_id
+        self._merchant_id = identifier(merchant_id)
         self._name = valid_name(name)
-        self._category = category
+        self._category = choice(
+            category,
+            ("GROCERY", "RESTAURANT", "FUEL", "TRAVEL", "GAMBLING", "OTHER"),
+            "INVALID_CATEGORY",
+        )
         self._country = valid_country(country)
         self._status = "ACTIVE"
 
