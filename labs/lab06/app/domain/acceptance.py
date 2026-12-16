@@ -42,10 +42,10 @@ class AllowedMerchantCountryRule(MerchantAcceptanceRule):
 
 class AcceptanceRuleGroup(MerchantAcceptanceRule):
     def __init__(self, rules):
-        for rule in rules:
+        self._rules = tuple(rules)
+        for rule in self._rules:
             if not isinstance(rule, MerchantAcceptanceRule):
                 raise DomainError("INVALID_CONFIG")
-        self._rules = tuple(rules)
 
     def check(self, entity, context):
         for rule in self._rules:
